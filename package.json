@@ -1,0 +1,23 @@
+{
+  "name": "thomas-cli",
+  "version": "1.0.0",
+  "description": "CLI para gerenciar a Thomas Workstation",
+  "type": "module",
+  "bin": {
+    "thomas": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "chalk": "^5.0.0",
+    "commander": "^14.0.0",
+    "execa": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
