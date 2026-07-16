@@ -1,0 +1,5 @@
+# Exemplo de ~/.config/thomas/aliases.yml
+portfolio: ~/workspace/personal/portfolio-professional
+teron: ~/workspace/personal/teron-ai
+studio: ~/workspace/personal/teron-studio
+cli: ~/workspace/personal/thomas-cli

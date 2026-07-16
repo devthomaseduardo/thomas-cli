@@ -1,19 +1,32 @@
 {
   "name": "thomas-cli",
-  "version": "1.0.0",
-  "description": "CLI para gerenciar a Thomas Workstation",
+  "version": "1.2.0",
+  "description": "CLI pessoal para a Thomas Workstation",
   "type": "module",
-  "bin": {
-    "thomas": "./src/index.ts"
+  "engines": {
+    "node": ">=20"
   },
+  "bin": {
+    "thomas": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "templates"
+  ],
   "scripts": {
     "dev": "tsx src/index.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "test": "tsx --test test/**/*.test.ts",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "chalk": "^5.0.0",
     "commander": "^14.0.0",
-    "execa": "^9.0.0"
+    "execa": "^9.0.0",
+    "yaml": "^2.7.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

@@ -1,0 +1,24 @@
+# Exemplo de ~/.config/thomas/config.yml
+workspaceRoot: ~/workspace
+roots:
+  - ~/workspace/personal
+  - ~/workspace/clients
+  - ~/workspace/playground
+infra:
+  dir: ~/workspace/docker-base/infrastructure
+  composeFile: docker-compose.yml
+editor: auto
+browser: true
+packageManager: auto
+confirmDestructive: true
+scan:
+  maxDepth: 3
+  followSymlinks: false
+  packageJsonOnly: true
+  ignore:
+    - node_modules
+    - .git
+    - dist
+    - build
+    - .next
+aliasesFile: ~/.config/thomas/aliases.yml

@@ -1,124 +1,148 @@
 # Thomas CLI
 
-Uma CLI para automatizar meu ambiente de desenvolvimento.
+CLI **pessoal** para a Thomas Workstation — atalhos e orquestração do fluxo diário de desenvolvimento.
 
-O objetivo deste projeto é reduzir tarefas repetitivas, padronizar a criação de aplicações e centralizar ferramentas utilizadas no meu fluxo de trabalho como desenvolvedor Full Stack.
+> Versão **1.2.0** — fundação + `start` / `system` / `diagnose`.
 
-> Ainda em desenvolvimento.
-
----
-
-## O que resolve
-
-Hoje, criar um projeto normalmente envolve:
-
-- criar a estrutura de pastas;
-- configurar Docker;
-- instalar dependências;
-- criar Dockerfile;
-- configurar docker-compose;
-- iniciar banco de dados;
-- preparar ambiente.
-
-A proposta do Thomas CLI é transformar isso em poucos comandos.
+Design completo: [`docs/DESIGN.md`](docs/DESIGN.md)
 
 ---
 
-## Funcionalidades atuais
+## Instalação
 
-- gerenciamento da infraestrutura Docker;
-- diagnóstico da workstation;
-- monitoramento de memória;
-- limpeza segura do ambiente;
-- criação de projetos React + Vite já preparados para Docker.
+```bash
+npm install
+npm run build
+npm link
+```
+
+Dev sem build:
+
+```bash
+npm run dev -- system
+```
 
 ---
 
 ## Comandos
 
+### Workspace
+
+```bash
+thomas search
+thomas search teron
+thomas open portfolio
+thomas start portfolio          # infra + install + editor + dev + browser
+thomas start portfolio --no-dev # só prepara e abre editor
+```
+
+Flags de `start`:
+
+| Flag | Efeito |
+|------|--------|
+| `--no-editor` | não abre o editor |
+| `--no-browser` | não abre o browser |
+| `--no-install` | não roda install |
+| `--no-dev` | não sobe o script dev |
+| `--no-infra` | não sobe serviços do manifesto |
+
 ### Infraestrutura
 
 ```bash
-thomas up
-thomas down
-thomas restart
-thomas ps
-thomas logs
+thomas infra up
+thomas infra up postgres redis
+thomas infra down
+thomas infra restart
+thomas infra logs
+thomas infra status
+thomas infra status --all
 ```
 
-### Diagnóstico
+Aliases legados (com aviso):
 
 ```bash
-thomas doctor
-thomas mem
+thomas up | down | restart | logs
+```
+
+### Sistema
+
+```bash
+thomas system      # CPU, RAM, disco, Docker, top processos
+thomas diagnose    # problemas + sugestões
+```
+
+Legados:
+
+```bash
+thomas doctor      # → prefira diagnose
+thomas mem         # → prefira system
+thomas ps          # docker ps no host
 thomas clean
 ```
 
-### Geradores
+### Gerador
 
 ```bash
 thomas new react meu-projeto
 ```
 
----
+### Globals
 
-## Estrutura
-
-```text
-src/
-templates/
-package.json
-README.md
+```bash
+thomas --yes
+thomas --dry-run
+thomas --verbose
 ```
 
 ---
 
-## Stack
+## Config
 
-- TypeScript
-- Node.js
-- Commander
-- Execa
-- Docker
+Na primeira execução:
+
+- `~/.config/thomas/config.yml`
+- `~/.config/thomas/aliases.yml`
+
+Manifesto opcional por projeto (`.thomas.yml`):
+
+```yaml
+name: portfolio
+dev: npm run dev
+url: http://localhost:5173
+infra:
+  - postgres
+  - redis
+browser: true
+```
+
+Exemplo: `examples/thomas.yml`.
+
+Env:
+
+| Variável | Efeito |
+|----------|--------|
+| `THOMAS_WORKSPACE_ROOT` | root do workspace |
+| `THOMAS_INFRA_DIR` | dir do compose de infra |
+| `THOMAS_EDITOR` | editor |
+| `THOMAS_CONFIG` | path do config.yml |
+| `THOMAS_YES=1` | `--yes` |
+| `THOMAS_DRY_RUN=1` | `--dry-run` |
 
 ---
 
 ## Roadmap
 
-### CLI
-
-- [x] Doctor
-- [x] Memory
-- [x] Docker Commands
-- [x] React Generator
-
-### Geradores
-
-- [ ] Fastify
-- [ ] Express
-- [ ] Next.js
-- [ ] Prisma
-
-### Docker
-
-- [ ] Ambientes completos
-- [ ] Templates reutilizáveis
-
-### DevOps
-
-- [ ] Deploy
-- [ ] Git
-- [ ] Backup
-
----
-
-## Filosofia
-
-Não quero criar mais uma CLI genérica.
-
-Quero construir uma ferramenta que reflita exatamente meu fluxo de trabalho como desenvolvedor e elimine tarefas repetitivas.
-
-Sempre que uma configuração precisar ser feita duas vezes, ela deve virar um comando.
+| PR | Escopo | Status |
+|----|--------|--------|
+| 0 | Fundação, open/search, infra | ✅ |
+| 1 | start, system, diagnose | ✅ |
+| 2 | clean granular | |
+| 3 | new interativo | |
+| 4 | ship / sync | |
+| 5 | morning | |
+| 6 | setup | |
+| 7 | backup | |
+| 8 | polish | |
 
 ---
 

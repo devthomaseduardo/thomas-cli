@@ -1,0 +1,10 @@
+# Copie para o root do projeto como .thomas.yml
+name: portfolio
+editor: code
+dev: npm run dev
+url: http://localhost:5173
+infra:
+  - postgres
+  - redis
+install: pnpm install
+browser: true
