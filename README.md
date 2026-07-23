@@ -1,8 +1,8 @@
-# Thomas CLI
+# thomas-cli
 
-CLI **pessoal** para a Thomas Workstation — atalhos e orquestração do fluxo diário de desenvolvimento.
+CLI **pessoal** para a Thomas Workstation — atalhos, automações e orquestração do fluxo diário de desenvolvimento.
 
-> Versão **1.2.0** — fundação + `start` / `system` / `diagnose`.
+> Versão **1.2.0** — fundação + `start` / `system` / `diagnose` / `apps` / `db` / `ports` / `git` / `env` / `pdf` / `readme`.
 
 Design completo: [`docs/DESIGN.md`](docs/DESIGN.md)
 
@@ -24,125 +24,60 @@ npm run dev -- system
 
 ---
 
-## Comandos
+## Comandos e Funcionalidades
 
-### Workspace
+### Workspace e Projetos
 
 ```bash
 thomas search
-thomas search teron
 thomas open portfolio
 thomas start portfolio          # infra + install + editor + dev + browser
-thomas start portfolio --no-dev # só prepara e abre editor
+thomas workspace               # lista projetos no workspace
 ```
 
-Flags de `start`:
-
-| Flag | Efeito |
-|------|--------|
-| `--no-editor` | não abre o editor |
-| `--no-browser` | não abre o browser |
-| `--no-install` | não roda install |
-| `--no-dev` | não sobe o script dev |
-| `--no-infra` | não sobe serviços do manifesto |
-
-### Infraestrutura
+### Infraestrutura & Banco de Dados
 
 ```bash
 thomas infra up
-thomas infra up postgres redis
 thomas infra down
-thomas infra restart
-thomas infra logs
 thomas infra status
-thomas infra status --all
+thomas db status               # status dos bancos no Docker
+thomas db dump <dbName>        # backup .sql de banco PostgreSQL
+thomas db restore <dbName> <sqlFile>
 ```
 
-Aliases legados (com aviso):
+### Sistema & Diagnóstico
 
 ```bash
-thomas up | down | restart | logs
+thomas system                  # CPU, RAM, disco, Docker, processos
+thomas diagnose                # diagnóstico de ambiente + sugestões
+thomas ports                   # lista portas TCP em uso
+thomas ports kill <porta>      # encerra processo na porta travada
+thomas clean                   # limpeza segura do ambiente
 ```
 
-### Sistema
+### Utilitários & Geradores
 
 ```bash
-thomas system      # CPU, RAM, disco, Docker, top processos
-thomas diagnose    # problemas + sugestões
+thomas readme [nome]           # gera README.md padronizado
+thomas env check               # compara .env com .env.example
+thomas env backup              # backup de variáveis .env
+thomas pdf merge doc1.pdf doc2.pdf -o final.pdf
+thomas pdf split documento.pdf
+thomas new react <nome>        # cria projeto React + Vite
+thomas new fastify <nome>      # cria API Fastify
+thomas new next <nome>         # cria App Next.js
+thomas new prisma              # configura Prisma ORM
+thomas new fullstack <nome>    # monorepo Full Stack
 ```
 
-Legados:
+### Git & DevOps
 
 ```bash
-thomas doctor      # → prefira diagnose
-thomas mem         # → prefira system
-thomas ps          # docker ps no host
-thomas clean
+thomas git sync                # sincroniza repositórios do workspace
+thomas git clean-branches      # remove branches mescladas
+thomas git save "mensagem"     # git add, commit e push rápidos
 ```
-
-### Gerador
-
-```bash
-thomas new react meu-projeto
-```
-
-### Globals
-
-```bash
-thomas --yes
-thomas --dry-run
-thomas --verbose
-```
-
----
-
-## Config
-
-Na primeira execução:
-
-- `~/.config/thomas/config.yml`
-- `~/.config/thomas/aliases.yml`
-
-Manifesto opcional por projeto (`.thomas.yml`):
-
-```yaml
-name: portfolio
-dev: npm run dev
-url: http://localhost:5173
-infra:
-  - postgres
-  - redis
-browser: true
-```
-
-Exemplo: `examples/thomas.yml`.
-
-Env:
-
-| Variável | Efeito |
-|----------|--------|
-| `THOMAS_WORKSPACE_ROOT` | root do workspace |
-| `THOMAS_INFRA_DIR` | dir do compose de infra |
-| `THOMAS_EDITOR` | editor |
-| `THOMAS_CONFIG` | path do config.yml |
-| `THOMAS_YES=1` | `--yes` |
-| `THOMAS_DRY_RUN=1` | `--dry-run` |
-
----
-
-## Roadmap
-
-| PR | Escopo | Status |
-|----|--------|--------|
-| 0 | Fundação, open/search, infra | ✅ |
-| 1 | start, system, diagnose | ✅ |
-| 2 | clean granular | |
-| 3 | new interativo | |
-| 4 | ship / sync | |
-| 5 | morning | |
-| 6 | setup | |
-| 7 | backup | |
-| 8 | polish | |
 
 ---
 

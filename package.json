@@ -3,9 +3,11 @@
   "version": "1.2.0",
   "description": "CLI pessoal para a Thomas Workstation",
   "type": "module",
+  "private": true,
   "engines": {
     "node": ">=20"
   },
+  "main": "./dist/index.js",
   "bin": {
     "thomas": "./dist/index.js"
   },
@@ -26,6 +28,7 @@
     "chalk": "^5.0.0",
     "commander": "^14.0.0",
     "execa": "^9.0.0",
+    "pdf-lib": "^1.17.1",
     "yaml": "^2.7.0"
   },
   "devDependencies": {

@@ -18,6 +18,16 @@ import { registerPs } from "./commands/ps.js";
 import { registerSearch } from "./commands/search.js";
 import { registerStart } from "./commands/start.js";
 import { registerSystem } from "./commands/system.js";
+
+import { appsCommand } from "./commands/apps.js";
+import { pdfCommand } from "./commands/pdf.js";
+import { workspaceCommand } from "./commands/workspace.js";
+import { portsCommand } from "./commands/ports.js";
+import { dbCommand } from "./commands/db.js";
+import { gitCommand } from "./commands/git.js";
+import { envCommand } from "./commands/env.js";
+import { readmeCommand } from "./commands/readme.js";
+
 import { applyOpts, log } from "./lib/logger.js";
 import { exitCodeFromError, formatError, ThomasError } from "./lib/errors.js";
 import type { CommandContext } from "./types.js";
@@ -74,6 +84,16 @@ export function buildProgram(): Command {
   registerDoctor(program, ctxProxy);
   registerMem(program, ctxProxy);
   registerNew(program, ctxProxy);
+
+  // New modules
+  program.addCommand(appsCommand);
+  program.addCommand(pdfCommand);
+  program.addCommand(workspaceCommand);
+  program.addCommand(portsCommand);
+  program.addCommand(dbCommand);
+  program.addCommand(gitCommand);
+  program.addCommand(envCommand);
+  program.addCommand(readmeCommand);
 
   return program;
 }

@@ -5,14 +5,14 @@ export function homeDir(): string {
   return process.env.HOME ?? process.env.USERPROFILE ?? homedir();
 }
 
-export function expandHome(path: string): string {
-  if (path === "~") return homeDir();
-  if (path.startsWith("~/")) return join(homeDir(), path.slice(2));
-  return path;
+export function expandHome(pathStr: string): string {
+  if (pathStr === "~") return homeDir();
+  if (pathStr.startsWith("~/")) return join(homeDir(), pathStr.slice(2));
+  return pathStr;
 }
 
-export function expandPath(path: string): string {
-  return resolve(expandHome(path));
+export function expandPath(pathStr: string): string {
+  return resolve(expandHome(pathStr));
 }
 
 export function defaultConfigDir(): string {
@@ -31,3 +31,12 @@ export function aliasesFilePath(fromConfig?: string): string {
   if (fromConfig) return expandPath(fromConfig);
   return join(defaultConfigDir(), "aliases.yml");
 }
+
+const HOME = homeDir();
+
+export const PATHS = {
+  HOME,
+  WORKSPACE: join(HOME, "workspace"),
+  PERSONAL: join(HOME, "workspace/personal"),
+  INFRA: join(HOME, "workspace/docker-base/infrastructure")
+};
